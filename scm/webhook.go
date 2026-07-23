@@ -88,6 +88,16 @@ type (
 		Sender User
 	}
 
+	// MergeQueueHook represents a merge-queue event, eg merge queue
+	// checks requested/canceled (analogous to GitHub's merge_group event).
+	MergeQueueHook struct {
+		Action Action
+		Repo   Repository
+		Sender User
+		Branch string
+		Sha    string // the merge-queue commit to run/stop checks against
+	}
+
 	// IssueHook represents an issue event, eg issues.
 	IssueHook struct {
 		Action Action
@@ -177,6 +187,7 @@ func (h *PushHook) Repository() Repository               { return h.Repo }
 func (h *BranchHook) Repository() Repository             { return h.Repo }
 func (h *DeployHook) Repository() Repository             { return h.Repo }
 func (h *TagHook) Repository() Repository                { return h.Repo }
+func (h *MergeQueueHook) Repository() Repository         { return h.Repo }
 func (h *IssueHook) Repository() Repository              { return h.Repo }
 func (h *IssueCommentHook) Repository() Repository       { return h.Repo }
 func (h *PullRequestHook) Repository() Repository        { return h.Repo }
